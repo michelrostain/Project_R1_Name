@@ -1,0 +1,70 @@
+---
+title: "Botanica_Iris"
+output: html_document
+date: "2026-06-16"
+---
+# **Botanica Iris : analyse de données**
+Ce projet a pour but d'analyser une base de onnées, iris, présente nativement dans le logiciel RStudio.
+
+Pour le respect du projet pédagogique, nous allons suivre 4 étapes principales.
+
+### **Etape 1 : exploration et préparation des données**
+
+1. **Chargement et observation du dataset Iris**
+
+```{r}
+# Structure du dataset : type de variables, dimensions
+str(iris)
+
+# Affichage des 6 premières lignes
+head(iris)
+```
+Nous constatons la présence de : 4 variables numériques (dbl) : Sepal.Length, Sepal.Width, Petal.Length, Petal.Width
+1 variable catégorielle (fctr) : Species, avec 3 niveaux (setosa, versicolor, virginica)
+
+2. **Analyse des types de variables**
+
+```{r}
+# Nombre d'observations par espèce
+table(iris$Species)
+```
+Nous constatons qu'il y a 50 lignes par espèces identifiées dans la colonne "Species", pour 150 lignes en tout :  Le dataset est équilibré.
+
+```{r}
+# Comptage des cellules vides par colonnes
+colSums(is.na(iris))
+```
+Nous constatons qu'il n'y a aucune valeurs manquantes dans le dataset. A ce titre aucune nécessité de remplissage de cases vides s'impose.
+
+### ***Etape 2 : Statistiques descriptives et analyse des relations*** 
+
+
+1. **Les statistiques globales :**
+```{r}
+summary(iris)
+```
+
+2. **Les statistiques par espèces**
+2.a L'espèce Setosa   
+
+Voici les principales statistiques concernant cette espèce :
+```{r}
+summary(iris[iris$Species == "setosa",])
+```
+
+L'écart type est le suivant :
+```{r}
+sapply(iris[iris$Species == "setosa", 1:4], sd)
+```
+
+Calculons le score Z
+Formule de calcul du score Z : 
+```{r}
+# Calcul du score Z pour les variables numériques de Setosa :
+# Création de la variable setosa
+setosa<-iris[iris$Species == "setosa", 1:4]
+scale(setosa)
+```
+Nous constatons la présence d'un outlierà la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, les valeurs situées entre 2,5 et 3 seront à surveiller.  
+
+
