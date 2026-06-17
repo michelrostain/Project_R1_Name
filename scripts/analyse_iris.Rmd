@@ -65,6 +65,49 @@ Formule de calcul du score Z :
 setosa<-iris[iris$Species == "setosa", 1:4]
 scale(setosa)
 ```
-Nous constatons la présence d'un outlierà la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, les valeurs situées entre 2,5 et 3 seront à surveiller.  
+Nous constatons la présence d'un outlier à la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, les valeurs situées entre 2,5 et 3 seront à surveiller.  
 
 
+2.b L'espèce versicolor
+Voici les principales statistiques concernant cette espèce :
+```{r}
+summary(iris[iris$Species == "versicolor",])
+```
+
+L'écart type est le suivant :
+```{r}
+sapply(iris[iris$Species == "versicolor", 1:4], sd)
+```
+
+Calculons le score Z
+Formule de calcul du score Z : 
+```{r}
+# Calcul du score Z pour les variables numériques de Versicolor :
+# Création de la variable setosa
+setosa<-iris[iris$Species == "versicolor", 1:4]
+scale(setosa)
+```
+
+2.c L'espèce virginica
+Voici les principales statistiques concernant cette espèce :
+```{r}
+summary(iris[iris$Species == "virginica",])
+```
+
+L'écart type est le suivant :
+```{r}
+sapply(iris[iris$Species == "virginica", 1:4], sd)
+```
+
+Calculons le score Z
+Formule de calcul du score Z : 
+```{r}
+# Calcul du score Z pour les variables numériques de Virginica :
+# Création de la variable setosa
+setosa<-iris[iris$Species == "virginica", 1:4]
+scale(setosa)
+```
+
+3. **Corrélations entre les variables**
+
+Afin de déterminer les corrélations entre les variables nous allons utiliser `cor()` 
