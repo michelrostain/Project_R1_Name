@@ -52,7 +52,7 @@ summary(iris)
 ```
 
 2. **Les statistiques par espèces**
-2.a L'espèce Setosa   
+2.a **L'espèce Setosa**      
 
 Voici les principales statistiques concernant cette espèce :
 ```{r}
@@ -75,7 +75,7 @@ scale(setosa)
 Nous constatons la présence d'un outlier à la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, les valeurs situées entre 2,5 et 3 seront à surveiller.  
 
 
-2.b L'espèce versicolor
+2.b **L'espèce versicolor**     
 Voici les principales statistiques concernant cette espèce :
 ```{r}
 summary(iris[iris$Species == "versicolor",])
@@ -95,7 +95,7 @@ setosa<-iris[iris$Species == "versicolor", 1:4]
 scale(setosa)
 ```
 
-2.c L'espèce virginica
+2.c **L'espèce virginica**     
 Voici les principales statistiques concernant cette espèce :
 ```{r}
 summary(iris[iris$Species == "virginica",])
@@ -138,7 +138,8 @@ ggplot(correlation_long, aes(x = Var1, y = Var2, fill = value)) +
   scale_fill_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0) +
   labs(title = "Heatmap des corrélations - Iris")
 ```
-
+     
+     
 Corrélations des données :  
 Petal.Width et Petal.Length, Petal.Lenght et Sepal.Lenght: fortement corrélées entre elles.
 En revanche, sepal.width et sepal.lenght ne le sont quasiment pas.
@@ -149,9 +150,23 @@ En revanche, sepal.width et sepal.lenght ne le sont quasiment pas.
 
 Création d'un scatter plot entre deux variables :
 ```{r}
-ggplot(iris, aes(x=Petal.Width, y=Petal.Length, color=Species)) + geom_point() + labs(title = "Distribution de Sepal.Lenght par espèce")
+ggplot(iris, aes(x=Petal.Width, y=Petal.Length, color=Species)) + geom_point() + labs(title = "Comparaison de Petal.Width et Petal.Length par espèce")
 
 ```
+     
+Setosa se distingue nettement des deux autres espèces dans le contexte de la combinaison Petal.Length / Petal.Width. Versicolor et Virginica se chevauchent partiellement, mais restent globalement distinguables sur ces deux variables.
+
+
+```{r}
+ggplot(iris, aes(x=Sepal.Length, y=Sepal.Width, color=Species)) + geom_point() + labs(title = "Comparaison de Sepal.Width et Petal.Length par espèce")
+```
+     
+Nous constatons dans ce scatter plot que les espèces Virginica et Versicolor ne se distinguent pas entres elles, Setosa seule gardant une distinction notable dans le contexte de la comparaison de ces deux variables. 
+Nous pouvons en conclure que, dans le contexte de l'utilisation d'un scatter plot, la différence entre les trois espèces ne se manifeste que lors de l'utilisation d'au moins une variable en rapport avec les pétales (Petal.Widht et Petal.Length).
+Cependant, cette comparaison pourra être utile en cas de recherche spécifique de l'espèce Setosa.
+
+Les variables concernant les pétales sont discriminantes, contrairement aux variables avec Sepal seules. 
+
 
 Création d'un box plot :
 ```{r}
@@ -159,16 +174,11 @@ ggplot(iris, aes(x = Species, y = Petal.Length, fill=Species)) +
   geom_boxplot() +
   labs (title = "Longueur des pétales par espèces")
 ```
+     
 Nous constatons des outliers en particuliers pour l'espèce Setosa ; ces outliers étaient remontés lors du calcul du score Z de l'espèce Setosa, et sont confirmés ici.
 
 
-Création d'histogrammes : observons la répartition des 4 variables par espèces recensées.
-```{r}
-ggplot(iris, aes(x=Sepal.Length, fill=Species)) + 
-  # bins : nombre de barres et alpha : taux de transparence (de 0 à 1)
-  geom_histogram(bins=50, alpha=0.6, position="identity") +
-  labs (title = "Sepal.Length par espèces")
-
+**Création d'histogrammes :** observons la répartition des 4 variables par espèces recensées.
 
 ```{r}
 ggplot(iris, aes(x = Sepal.Width, fill = Species)) +
@@ -177,3 +187,35 @@ ggplot(iris, aes(x = Sepal.Width, fill = Species)) +
   labs(title = "Sepal.Width par espèces") 
 ```
 
+```{r}
+ggplot(iris, aes(x = Sepal.Length, fill = Species)) +
+  geom_histogram(bins = 20) +
+  facet_wrap(~ Species) +
+  labs(title = "Sepal.Length par espèces")
+```
+
+
+```{r}
+ggplot(iris, aes(x = Petal.Width, fill = Species)) +
+  geom_histogram(bins = 20) +
+  facet_wrap(~ Species) +
+  labs(title = "Sepal.Length par espèces")
+```
+
+```{r}
+ggplot(iris, aes(x = Petal.Length, fill = Species)) +
+  geom_histogram(bins = 20) +
+  facet_wrap(~ Species) +
+  labs(title = "Petal.Length par espèces")
+```
+     
+Nous voyons que l'histogramme est un outil qui permet de visualiser la distribution globales des données mais ne permet pas mettre en avant des outliers, contrairement à l'outil Box Plot. 
+Nous constatons que les variables Petal.Width et Petal.Length sont les plus discriminates pour séparer Versicolor et Virginica, contrairement aux variables Sepal.Length et Sepal.Width.
+
+
+
+### ***Etape 4 : Visualisation et identification des tendances***     
+**1)Présentation du DATASET**   
+Le DATASET Iris regroupe les données de tailles (longueur et largeur) des pétales et sépales de trois espèces de fleurs : Setosa, Viginica, Versicolor.   
+Cela représente 4 variables pour chacune des espèces.    
+Pour chacune de 
