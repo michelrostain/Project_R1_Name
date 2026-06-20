@@ -139,8 +139,9 @@ ggplot(correlation_long, aes(x = Var1, y = Var2, fill = value)) +
   labs(title = "Heatmap des corrélations - Iris")
 ```
 
-
-
+Corrélations des données :  
+Petal.Width et Petal.Length, Petal.Lenght et Sepal.Lenght: fortement corrélées entre elles.
+En revanche, sepal.width et sepal.lenght ne le sont quasiment pas.
 
 
 
@@ -158,13 +159,21 @@ ggplot(iris, aes(x = Species, y = Petal.Length, fill=Species)) +
   geom_boxplot() +
   labs (title = "Longueur des pétales par espèces")
 ```
+Nous constatons des outliers en particuliers pour l'espèce Setosa ; ces outliers étaient remontés lors du calcul du score Z de l'espèce Setosa, et sont confirmés ici.
 
 
-Création d'un histogramme
+Création d'histogrammes : observons la répartition des 4 variables par espèces recensées.
 ```{r}
 ggplot(iris, aes(x=Sepal.Length, fill=Species)) + 
   # bins : nombre de barres et alpha : taux de transparence (de 0 à 1)
   geom_histogram(bins=50, alpha=0.6, position="identity") +
   labs (title = "Sepal.Length par espèces")
+
+
+```{r}
+ggplot(iris, aes(x = Sepal.Width, fill = Species)) +
+  geom_histogram(bins = 20) +
+  facet_wrap(~ Species) +
+  labs(title = "Sepal.Width par espèces") 
 ```
 
