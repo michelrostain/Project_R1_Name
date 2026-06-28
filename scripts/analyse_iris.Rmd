@@ -84,7 +84,16 @@ Formule de calcul du score Z :
 setosa<-iris[iris$Species == "setosa", 1:4]
 scale(setosa)
 ```
-Nous constatons la présence d'un outlier à la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, les valeurs situées entre 2,5 et 3 seront à surveiller.  
+Affichage des scores Z supérieur à 3, de ceux entre 2,5 et 3 et du score max de Z :
+```{r}
+z_scores<-scale(setosa)
+sum(abs(z_scores)>3)
+sum(abs(z_scores)>2.5 & abs(z_scores) <=3)
+max(abs(z_scores))
+which(abs(z_scores) > 3, arr.ind = TRUE)
+```
+
+Nous constatons la présence d'un outlier à la ligne 44, pour Petal.Width, avec un score Z>3. Par ailleurs, l'impact des valeurs situées entre 2,5 et 3 seront à surveiller.  
 
 
 2.b **L'espèce versicolor**     
@@ -115,9 +124,20 @@ Formule de calcul du score Z :
 ```{r}
 # Calcul du score Z pour les variables numériques de Versicolor :
 # Création de la variable setosa
-setosa<-iris[iris$Species == "versicolor", 1:4]
-scale(setosa)
+versicolor<-iris[iris$Species == "versicolor", 1:4]
+scale(versicolor)
 ```
+Affichage des scores Z supérieur à 3, de ceux entre 2,5 et 3 et du score max de Z :
+```{r}
+z_scores<-scale(versicolor)
+sum(abs(z_scores)>3)
+sum(abs(z_scores)>2.5 & abs(z_scores) <=3)
+max(abs(z_scores))
+which(abs(z_scores) > 3, arr.ind = TRUE)
+```
+Ici nous constatons que les score Z sont homogènes, avec une seule valeur au delà de 2,5.
+
+
 
 2.c **L'espèce virginica**     
 Voici les principales statistiques concernant cette espèce :
@@ -147,9 +167,21 @@ Formule de calcul du score Z :
 ```{r}
 # Calcul du score Z pour les variables numériques de Virginica :
 # Création de la variable setosa
-setosa<-iris[iris$Species == "virginica", 1:4]
-scale(setosa)
+virginica<-iris[iris$Species == "virginica", 1:4]
+scale(virginica)
 ```
+   
+Affichage des scores Z supérieur à 3, de ceux entre 2,5 et 3 et du score max de Z :
+```{r}
+z_scores<-scale(virginica)
+sum(abs(z_scores)>3)
+sum(abs(z_scores)>2.5 & abs(z_scores) <=3)
+max(abs(z_scores))
+which(abs(z_scores) > 3, arr.ind = TRUE)
+```
+
+Ici nous constatons laa présence de trois valeurs au delà de 2,5, à surveiller.
+
 
 3. **Corrélations entre les variables**
 
@@ -194,9 +226,13 @@ Setosa se distingue nettement des deux autres espèces dans le contexte de la co
 
 
 ```{r}
-ggplot(iris, aes(x=Sepal.Length, y=Sepal.Width, color=Species)) + geom_point() + labs(title = "Comparaison de Sepal.Width et Petal.Length par espèce")
+ggplot(iris, aes(x=Sepal.Length, y=Sepal.Width, color=Species)) + geom_point() + labs(title = "Comparaison de Sepal.Width et Sepal.Length par espèce")
 ```
      
+```{r}
+ggplot(iris, aes(x=Petal.Length, y=Petal.Width, color=Species)) + geom_point() + labs(title = "Comparaison de Petal.Width et Petal.Length par espèce")
+```
+
 Nous constatons dans ce scatter plot que les espèces Virginica et Versicolor ne se distinguent pas entres elles, Setosa seule gardant une distinction notable dans le contexte de la comparaison de ces deux variables. 
 Nous pouvons en conclure que, dans le contexte de l'utilisation d'un scatter plot, la différence entre les trois espèces ne se manifeste que lors de l'utilisation d'au moins une variable en rapport avec les pétales (Petal.Widht et Petal.Length).
 Cependant, cette comparaison pourra être utile en cas de recherche spécifique de l'espèce Setosa.
@@ -235,7 +271,7 @@ ggplot(iris, aes(x = Sepal.Length, fill = Species)) +
 ggplot(iris, aes(x = Petal.Width, fill = Species)) +
   geom_histogram(bins = 20) +
   facet_wrap(~ Species) +
-  labs(title = "Sepal.Length par espèces")
+  labs(title = "Petal.Width par espèces")
 ```
 
 ```{r}
@@ -250,17 +286,42 @@ Nous constatons que les variables Petal.Width et Petal.Length sont les plus disc
 
 
 
-### ***Etape 4 : Visualisation et identification des tendances***     
-**1)Présentation du DATASET**   
-Le DATASET Iris regroupe les données de tailles (longueur et largeur) des pétales et sépales de trois espèces de fleurs : Setosa, Viginica, Versicolor.   
-Cela représente 4 variables pour chacune des espèces.    
-Pour chacune de ces espèces, il y a 50 observations qui ont été réalisées.
+### ***Etape 4 : Synthèse et communication des résultats***   
+     
+**Preambule :**     
+Pour un traitement optimal des données, nous avons organisé pour chacune des espèces le pipeline suivant :     
+1) Statistiques globales avec summary    
+2) Interprétation avec les données issues de summary()     
+3) Calcul de l'écart type    
+4) Calcul du score Z    
+5) Affichage des outliers francs (scores Z supérieurs à 3) et de ceux à surveiller (compris entre 2,5 et 3).    
+
+####**1) Présentation du DATASET**   
+Le DATASET Iris regroupe les données de tailles (longueur et largeur) des pétales et sépales de trois espèces de fleurs : Setosa, Virginica, Versicolor.   
+Cela représente 4 variables numériques mesurées sur chaque observation.    
+Pour chacune de ces espèces, il y a 50 observations qui ont été réalisées pour un total de 150 observations.
 Il n'y a aucune valeurs manquantes dans le dataset, ni de formatage nécessaire de données.    
 
-#### **2)Statistiques descriptives**     
-Grâce à la fonction summary(), nous pouvons voir la répartition des données pour chaques espèces, avec les caractéristiques centrales (moyenne, médiane).
+  
+#### **2) Statistiques descriptives**     
+**2.a) La fonction summary()**     
+Grâce à la fonction summary(), nous pouvons voir la répartition des données pour chaque espèce, avec les caractéristiques centrales (moyenne, médiane).
 Cependant, dans la mesure où la médiane et la moyenne sont proches voire se confondent parfois, nous pouvons envisager que, si il y a des outliers, ceux ci n'ont qu'une influence légère sur les mesures représentantes d'une espèces.     
 
-Par ailleurs, la fonction summary() appliquée pour chaque espèce nous  permet de conclure que, pour chacune variables de celles ci, l'IQR est nettement inférieure à l'étendue Max-Min. Les données sont donc globalement concentrées (IQR faible) mais il y a des valeurs extrèmes qui tirent l'étendue, que nous avons investigué à l'aide du score Z appliqué à chaque valeurs du dataframe
+Par ailleurs, la fonction summary() appliquée pour chaque espèce nous  permet de conclure que, pour chacune des variables de celles ci, l'IQR est nettement inférieur à l'étendue Max-Min. Il existe donc une asymétrie potentielle  ou des valeurs en dehors des quartiles qui méritent d'être investiguées, ce que nous avons fait à l'aide du score Z appliqué à chaque valeurs du dataframe.
 
-**2.a) Le score Z   
+**2.b) Le score Z**    
+Pour l'espèce setosa, nous avons constaté 1 valeur ayant un score Z supérieur à 3, ainsi que des valeurs entre 2,5 et 3 qui sont potentiellement à surveiller. Cette valeur extrême a été confirmée visuellement lors de la mise en place des boxplots. Cette valeur extrème, bien qu'isolée, ne compromet pas la différenciation avec les autres espèces (voir scatterplot Petal.Width par Petal.Length).     
+Par ailleurs nous avons écrit dans le code la possibilité d'identifier précisément les coordonnées des outliers et données à surveiller dans le dataset.    
+
+####**3) Visualisation des données**
+Nous avons constitué plusieurs visuels :    
+- Un heatmap de corrélation des données
+- Un box plot pour une mise en avant des outliers
+- Des histogrammes différenciés afin de permettre une meilleure visualisation des données. En effet il y avait la possibilité d'avoir un seul histogramme mais le chevauchement de certaines valeurs faisait perdre en lisibilité.     
+
+De ces visualisations, nous tirons les observations suivantes : 
+- Petal.Width et Petal.Length sont les plus discriminates pour séparer Versicolor et Virginica, contrairement aux variables Sepal.Length et Sepal.Width. Sepal.Width est la variable la moins discriminante, toutes espèces confondues.     
+- L'espèce setosa se différencie nettement des deux autres sur deux des quatre variables : Petal.Length, Petal.Width. Dans un contexte de croisement de données, Sepal.Length pourrait être utilisé, tout en prenant garde du chevauchement de données avec l'espèce versicolor. 
+- L'espèce setosa se différenciant nettement des deux autres à travers les trois variables Petal.Length, Petal.Width et Sepal.Length (voir les scatter plot), nous pouvons donc conclure que les variables à utiliser prioritairement pour discriminer ces trois espèces entre elles sont Petal.Width et Petal.Length, leur forte corrélation renforçant par ailleurs leur pouvoir de séparation des espèces.
+
