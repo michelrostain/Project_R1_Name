@@ -58,6 +58,18 @@ Voici les principales statistiques concernant cette espèce :
 ```{r}
 summary(iris[iris$Species == "setosa",])
 ```
+    
+Nous constatons les faits suivants :   
+Etendue de la distribution et écart interquartile :    
+    - Sepal.Length Max-Min = 1,5 IQR = 0,4
+    - Sepal.Width Max-Min = 2,1 IQR = 0,475
+    - Petal.Length Max-Min = 0,9 IQR = 0,175
+    - Petal.Width Max-Min = 0,5 IQR = 0,1
+
+Nous constatons que l'IQR est nettement inférieure à l'étendue Max-Min. Les données sont donc concentrées (IQR faible) mais il y a des valeurs extrèmes qui tirent l'étendue, à investiguer avec des outils de recherche d'outliers, décrit ci-après.    
+
+**Calcul du score Z**    
+Le calcul du score Z permet de détecter les oultiers. Afin de calculer celui ci, il nous faut calculer l'écart type.
 
 L'écart type est le suivant :
 ```{r}
@@ -80,6 +92,18 @@ Voici les principales statistiques concernant cette espèce :
 ```{r}
 summary(iris[iris$Species == "versicolor",])
 ```
+   
+Nous constatons les faits suivants :   
+Etendue de la distribution et écart interquartile :    
+    - Sepal.Length Max-Min = 2,1 IQR = 0,7
+    - Sepal.Width Max-Min = 1,4 IQR = 0,475
+    - Petal.Length Max-Min = 2,1 IQR = 0,6
+    - Petal.Width Max-Min = 0,8 IQR = 0,3
+
+Nous constatons que l'IQR est nettement inférieure à l'étendue Max-Min. Les données sont donc concentrées (IQR faible) mais il y a des valeurs extrèmes qui tirent l'étendue, à investiguer avec des outils de recherche d'outliers, décrit ci-après.    
+
+**Calcul du score Z**    
+Le calcul du score Z permet de détecter les oultiers. Afin de calculer celui ci, il nous faut calculer l'écart type.   
 
 L'écart type est le suivant :
 ```{r}
@@ -100,7 +124,19 @@ Voici les principales statistiques concernant cette espèce :
 ```{r}
 summary(iris[iris$Species == "virginica",])
 ```
+     
+   
+Nous constatons les faits suivants :   
+Etendue de la distribution et écart interquartile :    
+    - Sepal.Length Max-Min = 3 IQR = 0,675
+    - Sepal.Width Max-Min = 1,6 IQR = 0,375
+    - Petal.Length Max-Min = 2,4 IQR = 0,775
+    - Petal.Width Max-Min = 1,1 IQR = 0,5
 
+Nous constatons que l'IQR est nettement inférieure à l'étendue Max-Min. Les données sont donc concentrées (IQR faible) mais il y a des valeurs extrèmes qui tirent l'étendue, à investiguer avec des outils de recherche d'outliers, décrit ci-après.    
+
+**Calcul du score Z**    
+Le calcul du score Z permet de détecter les oultiers. Afin de calculer celui ci, il nous faut calculer l'écart type.   
 L'écart type est le suivant :
 ```{r}
 sapply(iris[iris$Species == "virginica", 1:4], sd)
@@ -218,4 +254,13 @@ Nous constatons que les variables Petal.Width et Petal.Length sont les plus disc
 **1)Présentation du DATASET**   
 Le DATASET Iris regroupe les données de tailles (longueur et largeur) des pétales et sépales de trois espèces de fleurs : Setosa, Viginica, Versicolor.   
 Cela représente 4 variables pour chacune des espèces.    
-Pour chacune de 
+Pour chacune de ces espèces, il y a 50 observations qui ont été réalisées.
+Il n'y a aucune valeurs manquantes dans le dataset, ni de formatage nécessaire de données.    
+
+#### **2)Statistiques descriptives**     
+Grâce à la fonction summary(), nous pouvons voir la répartition des données pour chaques espèces, avec les caractéristiques centrales (moyenne, médiane).
+Cependant, dans la mesure où la médiane et la moyenne sont proches voire se confondent parfois, nous pouvons envisager que, si il y a des outliers, ceux ci n'ont qu'une influence légère sur les mesures représentantes d'une espèces.     
+
+Par ailleurs, la fonction summary() appliquée pour chaque espèce nous  permet de conclure que, pour chacune variables de celles ci, l'IQR est nettement inférieure à l'étendue Max-Min. Les données sont donc globalement concentrées (IQR faible) mais il y a des valeurs extrèmes qui tirent l'étendue, que nous avons investigué à l'aide du score Z appliqué à chaque valeurs du dataframe
+
+**2.a) Le score Z   
